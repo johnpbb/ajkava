@@ -1,0 +1,427 @@
+:root {
+    /* Brand Colors */
+    --color-primary: #1B2E20;
+    /* Deep Forest Green */
+    --color-accent: #D9C5B2;
+    /* Toasted Sand */
+    --color-bg: #FDFCFB;
+    /* Off-white/Cream for background */
+    --color-text: #1B2E20;
+    --color-text-light: #4A5D4F;
+    --color-white: #FFFFFF;
+
+    /* Typography */
+    --font-heading: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1.5rem;
+    --spacing-md: 3rem;
+    --spacing-lg: 6rem;
+    --spacing-xl: 10rem;
+
+    /* Borders & Shadows */
+    --border-radius: 12px;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Overrides */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-primary);
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: var(--spacing-sm);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    filter: brightness(1.2);
+}
+
+.btn-secondary {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-accent);
+}
+
+.btn-accent {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+}
+
+/* Header & Nav */
+header {
+    padding: 1.5rem 0;
+    position: absolute;
+    width: 100%;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo img {
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--color-accent);
+}
+
+.logo span {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+nav ul a:not(.btn) {
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav ul a:not(.btn):hover {
+    color: var(--color-accent);
+}
+
+/* Hero Section */
+.hero {
+    padding: 10rem 0 6rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f7f1 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: -10%;
+    right: -5%;
+    width: 40%;
+    height: 60%;
+    background: radial-gradient(circle, rgba(27, 46, 32, 0.05) 0%, transparent 70%);
+    z-index: 1;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text p {
+    color: var(--color-text-light);
+    max-width: 500px;
+}
+
+.hero-image img {
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    transform: rotate(2deg);
+    transition: transform 0.5s ease;
+}
+
+.hero-image img:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+/* Hook Section */
+.hook {
+    padding: var(--spacing-lg) 2rem;
+}
+
+.hook-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.hook-card {
+    padding: 3rem 2rem;
+    background-color: var(--color-white);
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(27, 46, 32, 0.05);
+}
+
+.hook-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-md);
+}
+
+.hook-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    background-size: 300% 100%;
+    border-radius: 20px;
+    background-repeat: no-repeat;
+}
+
+.hook-card:nth-child(1) .hook-icon {
+    background-position: 0% center;
+}
+
+.hook-card:nth-child(2) .hook-icon {
+    background-position: 50% center;
+}
+
+.hook-card:nth-child(3) .hook-icon {
+    background-position: 100% center;
+}
+
+/* Product Feature */
+.product-feature {
+    padding: var(--spacing-lg) 0;
+    background-color: var(--color-primary);
+    color: var(--color-accent);
+}
+
+.product-feature h2 {
+    color: var(--color-accent);
+    text-align: left;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.product-image img {
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.product-info .price {
+    font-size: 2rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* Ritual Section */
+.ritual {
+    padding: var(--spacing-xl) 2rem;
+}
+
+.ritual-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-top: var(--spacing-md);
+}
+
+.step {
+    position: relative;
+    padding-left: 1rem;
+}
+
+.step-num {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    color: var(--color-accent);
+    opacity: 0.3;
+    position: absolute;
+    top: -2rem;
+    left: -1rem;
+    z-index: -1;
+}
+
+/* Footer */
+footer {
+    background-color: #f7f3f0;
+    padding: var(--spacing-lg) 0 2rem;
+    border-top: 1px solid var(--color-accent);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.footer-brand img {
+    height: 60px;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+}
+
+.footer-newsletter h4 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border-radius: 100px;
+    border: 1px solid var(--color-accent);
+    background-color: var(--color-white);
+    font-family: var(--font-body);
+}
+
+.footer-legal {
+    border-top: 1px solid rgba(27, 46, 32, 0.1);
+    padding-top: 2rem;
+    font-size: 0.9rem;
+}
+
+.disclaimer {
+    color: var(--color-text-light);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.copyright {
+    text-align: center;
+    color: var(--color-text-light);
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+
+    .hero-content,
+    .product-grid,
+    .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-text p {
+        margin-inline: auto;
+    }
+
+    .product-feature h2 {
+        text-align: center;
+    }
+
+    .hook-grid,
+    .ritual-steps {
+        grid-template-columns: 1fr;
+    }
+
+    nav ul {
+        display: none;
+    }
+
+    /* Mobile menu simplified for now */
+
+    .hero-image {
+        order: -1;
+    }
+
+    .product-image {
+        order: -1;
+    }
+}
